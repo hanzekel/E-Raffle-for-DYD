@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { withMiddleware } from '../_lib/middleware';
 import { registrationSchema, paymentSchema } from '../_lib/validation';
 import { ApiError } from '../_lib/errors';
@@ -16,17 +17,24 @@ async function handler(req: any, res: any) {
   
   // TODO: integrate ClamAV or similar for virus scanning on the uploaded file
 
-  // Check duplicate reference number
-  const existing = await prisma.registration.findUnique({
-    where: { referenceNumber: data.referenceNumber },
-  });
+  const hasCustomRef = Boolean(data.referenceNumber);
+  const storedRef = hasCustomRef
+    ? data.referenceNumber
+    : `REF-${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
 
-  if (existing) {
-    throw new ApiError(
-      409,
-      `Reference number "${data.referenceNumber}" already exists in our system. Please check and enter the new Reference Number from your GCash receipt.`,
-      'DUPLICATE_REFERENCE',
-    );
+  // Check duplicate reference number only when the buyer entered one
+  if (hasCustomRef) {
+    const existing = await prisma.registration.findUnique({
+      where: { referenceNumber: storedRef },
+    });
+
+    if (existing) {
+      throw new ApiError(
+        409,
+        `Reference number "${storedRef}" already exists in our system. Please check and enter the new Reference Number from your GCash receipt.`,
+        'DUPLICATE_REFERENCE',
+      );
+    }
   }
 
   const TICKET_PRICE = Number(process.env.TICKET_PRICE || '20');
@@ -41,7 +49,7 @@ async function handler(req: any, res: any) {
       ticketCount: data.ticketCount,
       totalAmount,
       paymentMethod: data.paymentMethod,
-      referenceNumber: data.referenceNumber,
+      referenceNumber: storedRef,
       proofOfPaymentUrl: data.proofOfPaymentPath,
       status: 'pending',
     },
@@ -56,7 +64,7 @@ async function handler(req: any, res: any) {
       email: registration.email,
       ticketCount: registration.ticketCount,
       totalAmount,
-      referenceNumber: registration.referenceNumber,
+      referenceNumber: hasCustomRef ? registration.referenceNumber : 'Submitted via receipt screenshot',
     });
     emailSent = true;
   } catch (err) {

@@ -607,7 +607,13 @@ export const AdminDashboardPage: React.FC = () => {
                       <td className="p-4 lg:p-5 text-sm text-midnight-navy/80">{reg.campName}</td>
                       <td className="p-4 lg:p-5 font-bold text-gold">{reg.ticketCount}</td>
                       <td className="p-4 lg:p-5 text-xs uppercase text-midnight-navy/70 font-medium">{reg.paymentMethod}</td>
-                      <td className="p-4 lg:p-5 text-xs font-mono text-midnight-navy/60">{reg.referenceNumber}</td>
+                      <td className="p-4 lg:p-5 text-xs font-mono text-midnight-navy/60">
+                        {reg.referenceNumber.startsWith('REF-') ? (
+                          <span className="italic text-slate-400 font-sans">Via Receipt</span>
+                        ) : (
+                          reg.referenceNumber
+                        )}
+                      </td>
                       <td className="p-4 lg:p-5">
                         <button 
                           onClick={() => {
@@ -702,7 +708,9 @@ export const AdminDashboardPage: React.FC = () => {
                     </div>
                     <div>
                       <span className="text-midnight-navy/40 block text-[10px] uppercase font-semibold">Ref #</span>
-                      <span className="font-mono text-midnight-navy/60 truncate block">{reg.referenceNumber}</span>
+                      <span className="font-mono text-midnight-navy/60 truncate block">
+                        {reg.referenceNumber.startsWith('REF-') ? 'Via Receipt' : reg.referenceNumber}
+                      </span>
                     </div>
                   </div>
 

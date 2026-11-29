@@ -98,8 +98,8 @@ export const PaymentPage: React.FC = () => {
     setFormError('');
 
     const normalizedRef = referenceNumber.trim().toUpperCase();
-    if (!normalizedRef.match(/^[A-Z0-9]{8,30}$/)) {
-      setFormError('Double-check your reference number—it should be 8 to 30 letters or numbers.');
+    if (normalizedRef && !normalizedRef.match(/^[A-Z0-9]{8,30}$/)) {
+      setFormError('Double-check your reference number—it should be 8 to 30 letters or numbers (or leave it blank).');
       return;
     }
     if (!file) {
@@ -209,10 +209,13 @@ export const PaymentPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-6 border-t border-midnight-navy/5 pt-8">
           <div>
-            <label className="block text-sm font-medium mb-2 text-midnight-navy/70">
-              Reference Number
-            </label>
+            <div className="flex items-center justify-between mb-2">
+              <label htmlFor="referenceNumberInput" className="block text-sm font-medium text-midnight-navy/70">
+                Reference Number <span className="text-xs font-normal text-slate-400">(Optional)</span>
+              </label>
+            </div>
             <input 
+              id="referenceNumberInput"
               type="text" 
               value={referenceNumber}
               onChange={(e) => {
@@ -220,11 +223,10 @@ export const PaymentPage: React.FC = () => {
                 setFormError('');
               }}
               className="input-field uppercase" 
-              placeholder="e.g. 100239482736"
-              required 
+              placeholder="Optional — e.g. 100239482736"
             />
             <p className="text-[11px] text-slate-400 mt-1.5">
-              Found on your GCash receipt (8 to 30 characters).
+              Optional—leave blank if your GCash receipt screenshot already shows it clearly.
             </p>
           </div>
 

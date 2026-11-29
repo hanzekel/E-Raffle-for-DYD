@@ -55,7 +55,13 @@ export const paymentSchema = z.object({
   paymentMethod: z.enum(['gcash']),
   referenceNumber: z
     .string()
-    .regex(/^[a-zA-Z0-9]{8,30}$/, 'Reference number must be 8-30 alphanumeric characters'),
+    .trim()
+    .optional()
+    .transform((val) => (val ? val.toUpperCase() : ''))
+    .refine(
+      (val) => val === '' || /^[A-Z0-9]{8,30}$/.test(val),
+      'Reference number must be 8-30 alphanumeric characters if provided'
+    ),
   proofOfPaymentPath: z.string().min(1, 'Proof of payment path is required'),
 });
 
