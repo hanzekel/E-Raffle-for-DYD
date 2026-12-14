@@ -1,6 +1,5 @@
 // frontend/src/components/RaffleGuideSection.tsx
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   TicketIcon,
   CheckIcon,
@@ -116,13 +115,9 @@ export const RaffleGuideSection: React.FC<RaffleGuideSectionProps> = ({
               Quick online registration and GCash checkout in four easy steps.
             </p>
           </div>
-          <Link
-            to="/register"
-            aria-label="Start raffle registration now"
-            className="btn-festive-red text-center self-start sm:self-center whitespace-nowrap"
-          >
-            Register Now &rarr;
-          </Link>
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C81D25] bg-[#C81D25]/10 border border-[#C81D25]/25 px-4 py-2 rounded-full self-start sm:self-center whitespace-nowrap">
+            Registration Closed
+          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">

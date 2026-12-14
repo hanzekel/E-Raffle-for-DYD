@@ -14,6 +14,7 @@ import {
 } from '../components/icons/Icons';
 import { PrizeShowcase } from '../components/PrizeShowcase';
 import { RaffleGuideSection } from '../components/RaffleGuideSection';
+import { RAFFLE_CLOSED_MESSAGE } from '../components/RaffleClosedNotice';
 import {
   WinterSnowflakesOverlay,
   PineTreeGiftsArt,
@@ -55,35 +56,46 @@ export const LandingPage: React.FC = () => {
     return () => clearInterval(timer);
   }, [targetDateStr]);
 
-  const getRegisterLink = () => {
-    const params = new URLSearchParams();
-    if (demoName.trim()) params.set('name', demoName.trim());
-    if (demoCamp.trim()) params.set('camp', demoCamp.trim());
-    const query = params.toString();
-    return query ? `/register?${query}` : '/register';
-  };
-
   const ticketPrice = config?.ticketPrice || 20;
   const maxTickets = config?.maxTickets || 10;
 
   return (
     <div className="flex flex-col w-full pb-8 sm:pb-12 pt-1 sm:pt-2 px-3 sm:px-4 max-w-5xl mx-auto">
       {/* Live Status Header Ticker */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 sm:mb-5 pb-2.5 sm:pb-3 border-b border-slate-200/80">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 sm:mb-4 pb-2.5 sm:pb-3 border-b border-slate-200/80">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-          <span className="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-slate-800">
-            Raffle Now Open &bull; Diocesan Youth Day 2026
+          <span className="w-2.5 h-2.5 rounded-full bg-[#C81D25]" aria-hidden="true" />
+          <span className="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#C81D25]">
+            E-Raffle Closed &bull; Diocesan Youth Day 2026
           </span>
         </div>
         <div className="flex items-center gap-2">
           <span className="text-[11px] sm:text-xs font-semibold text-royal-blue bg-white/90 border border-royal-blue/15 px-2.5 sm:px-3 py-1 rounded-full shadow-sm">
             {typeof config?.eligibleEntries === 'number' ? `${config.eligibleEntries} Tickets In The Draw` : '40 Years in Mission'}
           </span>
-          <span className="text-[11px] sm:text-xs font-bold text-white bg-[#C81D25] px-2.5 sm:px-3 py-1 rounded-full shadow-sm">
-            ₱{ticketPrice} / Entry
+          <span className="text-[11px] sm:text-xs font-bold text-white bg-slate-600 px-2.5 sm:px-3 py-1 rounded-full shadow-sm">
+            Registration Closed
           </span>
         </div>
+      </div>
+
+      {/* Prominent Official Closed Announcement Banner */}
+      <div
+        role="status"
+        className="mb-3 sm:mb-5 rounded-2xl bg-gradient-to-r from-[#B91C1C] via-[#C81D25] to-[#991B1B] text-white px-4 py-3 sm:px-6 sm:py-3.5 shadow-md border border-gold/40 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left"
+      >
+        <div className="flex items-center gap-2.5">
+          <LockIcon size={18} className="text-gold shrink-0" />
+          <p className="font-heading font-black text-xs sm:text-sm tracking-wide">
+            {RAFFLE_CLOSED_MESSAGE}
+          </p>
+        </div>
+        <Link
+          to="/verify"
+          className="text-[11px] font-bold bg-white text-[#B91C1C] hover:bg-amber-50 px-3.5 py-1 rounded-full whitespace-nowrap shadow-sm transition-colors"
+        >
+          Check My Tickets &rarr;
+        </Link>
       </div>
 
       {/* Main Editorial Storyboard Grid */}
@@ -104,9 +116,8 @@ export const LandingPage: React.FC = () => {
                 One Ticket. <span className="text-[#C81D25]">One Mission.</span>
               </h1>
 
-              <p className="text-slate-700 text-xs sm:text-sm leading-relaxed max-w-xl mb-3">
-                Join the official Diocesan Youth Day 2026 raffle for only{' '}
-                <strong className="text-royal-blue">₱{ticketPrice}</strong> per entry—more tickets mean even more chances of winning!
+              <p className="text-slate-800 font-semibold text-xs sm:text-sm leading-relaxed max-w-xl mb-2">
+                {RAFFLE_CLOSED_MESSAGE}
               </p>
 
               <p className="text-[11px] sm:text-xs font-semibold italic text-midnight-navy/80 mb-5">
@@ -114,19 +125,25 @@ export const LandingPage: React.FC = () => {
               </p>
 
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <Link
-                  to={getRegisterLink()}
-                  aria-label={`Get raffle e-tickets for ${ticketPrice} pesos`}
-                  className="btn-festive-red text-center"
+                <span
+                  aria-disabled="true"
+                  className="px-6 py-2.5 sm:px-7 sm:py-3 rounded-full text-xs sm:text-sm font-extrabold bg-slate-300 text-slate-600 cursor-not-allowed text-center"
                 >
-                  Get E-Tickets &bull; ₱{ticketPrice}
-                </Link>
+                  E-Raffle Closed
+                </span>
                 <Link
                   to="/verify"
                   aria-label="Check status of my existing tickets"
-                  className="btn-secondary text-center"
+                  className="btn-festive-red text-center"
                 >
                   Check My Tickets
+                </Link>
+                <Link
+                  to="/live"
+                  aria-label="View live raffle draw and winners"
+                  className="btn-secondary text-center"
+                >
+                  View Live Draw
                 </Link>
               </div>
             </div>
@@ -276,14 +293,13 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          <Link
-            to={getRegisterLink()}
-            aria-label="Proceed to register with this pass name"
-            className="btn-primary w-full text-xs font-bold flex items-center justify-between px-4 py-2.5"
+          <span
+            aria-disabled="true"
+            className="w-full rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-between px-4 py-2.5 cursor-not-allowed"
           >
-            <span>Proceed with this pass name</span>
-            <span>&rarr;</span>
-          </Link>
+            <span>Registration Closed</span>
+            <LockIcon size={14} />
+          </span>
         </div>
 
         {/* 4. Mission Impact Card */}
